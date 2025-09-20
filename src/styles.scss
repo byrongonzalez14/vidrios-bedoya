@@ -1,1 +1,138 @@
-/* You can add global styles to this file, and also import other style files */
+/* Vidrios Bedoya - Professional Design with Bulma */
+
+// Import Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+// Custom Variables
+:root {
+  --primary-color: #8BAABA;
+  --secondary-color: #3E5767;
+  --text-color: #24373F;
+  --success-color: #25d366;
+  --white: #ffffff;
+  --light: #f8f9fa;
+}
+
+// Custom Styles
+body {
+  font-family: 'Montserrat', sans-serif !important;
+  color: var(--text-color) !important;
+}
+
+// Override Bulma primary colors
+.has-text-primary {
+  color: var(--primary-color) !important;
+}
+
+.has-background-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.button.is-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.button.is-primary:hover {
+  background-color: var(--secondary-color) !important;
+  border-color: var(--secondary-color) !important;
+}
+
+// Custom buttons
+.btn-whatsapp {
+  background-color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+  color: white !important;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1da851 !important;
+  border-color: #1da851 !important;
+  color: white !important;
+}
+
+// Hero section
+.hero-gradient {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+// Custom hero body padding
+.hero-body {
+  padding-top: 50px !important;
+  padding-bottom: 50px !important;
+}
+
+// Card shadows
+.card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+// Custom spacing
+.section-padding {
+  padding: 4rem 0;
+}
+
+// Image placeholders
+.image-placeholder {
+  background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+              linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+              linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+              linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 3rem;
+  min-height: 200px;
+  border-radius: 8px;
+}
+
+// Service icons
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+// Logo styles
+.navbar-brand .navbar-item img,
+.logo-img {
+  max-height: 40px !important;
+  height: 40px !important;
+  width: auto !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+// Footer logo specific styling
+.footer .logo-img {
+  margin-bottom: 24px !important;
+  max-height: 50px !important;
+  height: auto !important;
+}
+
+// Footer
+.footer {
+  background-color: var(--secondary-color) !important;
+  color: white;
+}
+
+.footer h3, 
+.footer h4 {
+  color: white !important;
+}
+
+.footer a {
+  color: #b8d4e3 !important;
+}
+
+.footer a:hover {
+  color: white !important;
+}
