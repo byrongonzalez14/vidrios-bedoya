@@ -1,263 +1,84 @@
-<!-- Contact Hero -->
-<section class="hero hero-gradient">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-vcentered">
-        <div class="column is-6">
-          <h1 class="title is-1 has-text-white">Contacto</h1>
-          <p class="subtitle is-4 has-text-white-bis mb-5">
-            Estamos aquí para ayudarte. Contáctanos y recibe atención personalizada
-          </p>
-          <a href="https://wa.me/573117830179?text=Hola,%20me%20interesa%20obtener%20información%20sobre%20Vidrios%20Bedoya" 
-             target="_blank" 
-             class="button is-success is-large btn-whatsapp">
-            <span class="icon">
-              <i class="fab fa-whatsapp"></i>
-            </span>
-            <span>Contactar por WhatsApp</span>
-          </a>
-        </div>
-        <div class="column is-6">
-          <div class="image-placeholder">
-            <img src="assets/contacto/contacto-hero.png" alt="Contacto Vidrios Bedoya">
-          </div>
+<div data-page>
+
+  <section class="shell layout">
+    <div class="intro">
+      <span class="eyebrow">Contacto</span>
+      <h1>Hablemos de su proyecto.</h1>
+      <p>Cuéntenos qué necesita y le enviamos una cotización sin compromiso.</p>
+
+      <div class="info">
+        <div class="info-row" *ngFor="let row of info">
+          <span class="info-key">{{ row.label }}</span>
+          <span class="info-value">{{ row.value }}</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- Contact Section -->
-<section class="section section-padding">
-  <div class="container">
-    <div class="columns is-8 is-offset-2">
-      <div class="column">
-        <div class="has-text-centered mb-6">
-          <h2 class="title is-2 has-text-primary">Información de Contacto</h2>
-          <p class="subtitle is-5 has-text-grey-dark">
-            Múltiples formas de comunicarte con nosotros
-          </p>
+    <div class="panel">
+      <form *ngIf="!sent" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <span class="field-label">Tipo de servicio</span>
+          <div class="chips">
+            <button
+              type="button"
+              *ngFor="let chip of chips"
+              [class.is-on]="selected.has(chip)"
+              [attr.aria-pressed]="selected.has(chip)"
+              (click)="toggleChip(chip)">{{ chip }}</button>
+          </div>
         </div>
+
+        <div class="row">
+          <label>
+            Nombre completo
+            <input name="name" type="text" autocomplete="name" [(ngModel)]="form.name">
+          </label>
+          <label>
+            Teléfono
+            <input name="phone" type="tel" autocomplete="tel" [(ngModel)]="form.phone">
+          </label>
+        </div>
+
+        <label>
+          Correo electrónico
+          <input name="email" type="email" autocomplete="email" [(ngModel)]="form.email">
+        </label>
+
+        <label>
+          Mensaje
+          <textarea
+            name="message"
+            rows="4"
+            placeholder="Describa su proyecto, medidas aproximadas, ubicación…"
+            [(ngModel)]="form.message"></textarea>
+        </label>
+
+        <span class="error" *ngIf="error">{{ error }}</span>
+
+        <button class="submit" type="submit">
+          <span>Enviar mensaje</span><span>→</span>
+        </button>
+      </form>
+
+      <div class="done" *ngIf="sent">
+        <span class="mark"></span>
+        <h3>Su mensaje está listo en WhatsApp.</h3>
+        <p>
+          Abrimos WhatsApp con sus datos ya escritos. Solo pulse enviar
+          y le respondemos en menos de 24 horas hábiles.
+        </p>
+        <a class="retry" [href]="waUrl" target="_blank" rel="noopener">¿No se abrió? Abrir WhatsApp →</a>
+        <button class="again" type="button" (click)="reset()">Escribir otro mensaje</button>
       </div>
     </div>
-    
-    <div class="columns is-multiline">
-      
-      <!-- Dirección -->
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="card has-text-centered">
-          <div class="card-content">
-            <div class="icon is-large has-text-primary mb-4">
-              <i class="fas fa-map-marker-alt fa-3x"></i>
-            </div>
-            <h3 class="title is-4">Dirección</h3>
-            <p class="content">Dg. 26k #73A -26<br>Barrio Marroquín II<br>Cali, Valle</p>
-          </div>
-        </div>
-      </div>
+  </section>
 
-      <!-- Teléfonos -->
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="card has-text-centered">
-          <div class="card-content">
-            <div class="icon is-large has-text-primary mb-4">
-              <i class="fas fa-phone fa-3x"></i>
-            </div>
-            <h3 class="title is-4">Teléfonos</h3>
-            <p class="content">Fijo: (602) 422 3919<br>Celular: 311 783 0179</p>
-          </div>
-        </div>
-      </div>
+  <section class="map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.682336370214!2d-76.48583302516398!3d3.427304996547203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a7146ed6c7cb%3A0x3c6ed266a42d2401!2sDg.%2026k%20%2373a-32%2C%20Marroquin%20II%2C%20Cali%2C%20Valle%20del%20Cauca!5e0!3m2!1ses-419!2sco!4v1758406173930!5m2!1ses-419!2sco"
+      title="Ubicación de Vidrios Bedoya"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
 
-      <!-- Email -->
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="card has-text-centered">
-          <div class="card-content">
-            <div class="icon is-large has-text-primary mb-4">
-              <i class="fas fa-envelope fa-3x"></i>
-            </div>
-            <h3 class="title is-4">Email</h3>
-            <p class="content">info&#64;vidriosbedoya.com<br>ventas&#64;vidriosbedoya.com</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Horarios -->
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="card has-text-centered">
-          <div class="card-content">
-            <div class="icon is-large has-text-primary mb-4">
-              <i class="fas fa-clock fa-3x"></i>
-            </div>
-            <h3 class="title is-4">Horarios</h3>
-            <p class="content">Lunes a Viernes: 8:00 AM - 6:00 PM<br>Sábados: 8:00 AM - 4:00 PM<br>Domingos: Cerrado</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Contact Form Section -->
-<section class="section section-padding has-background-light">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="has-text-centered mb-6">
-          <h2 class="title is-2 has-text-primary">Envíanos un Mensaje</h2>
-          <p class="subtitle is-5 has-text-grey-dark">
-            Completa el formulario y nos pondremos en contacto contigo
-          </p>
-        </div>
-        <div class="box">
-          <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
-            <div class="columns is-multiline">
-              
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label" for="name">Nombre Completo *</label>
-                  <div class="control has-icons-left">
-                    <input type="text" 
-                           id="name" 
-                           name="name" 
-                           [(ngModel)]="formData.name" 
-                           required 
-                           class="input">
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-user"></i>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label" for="email">Correo Electrónico *</label>
-                  <div class="control has-icons-left">
-                    <input type="email" 
-                           id="email" 
-                           name="email" 
-                           [(ngModel)]="formData.email" 
-                           required 
-                           class="input">
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-envelope"></i>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label" for="phone">Teléfono</label>
-                  <div class="control has-icons-left">
-                    <input type="tel" 
-                           id="phone" 
-                           name="phone" 
-                           [(ngModel)]="formData.phone" 
-                           class="input">
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-phone"></i>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label" for="service">Tipo de Servicio</label>
-                  <div class="control">
-                    <div class="select is-fullwidth">
-                      <select id="service" 
-                              name="service" 
-                              [(ngModel)]="formData.service">
-                        <option value="">Selecciona un servicio</option>
-                        <option value="vidrios-templados">Vidrios Templados</option>
-                        <option value="espejos">Espejos</option>
-                        <option value="mamparas">Mamparas para Baño</option>
-                        <option value="marqueteria">Marquetería</option>
-                        <option value="reparaciones">Reparaciones</option>
-                        <option value="instalacion">Instalación</option>
-                        <option value="otro">Otro</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-12">
-                <div class="field">
-                  <label class="label" for="message">Mensaje *</label>
-                  <div class="control">
-                    <textarea id="message" 
-                              name="message" 
-                              [(ngModel)]="formData.message" 
-                              required 
-                              rows="5" 
-                              class="textarea"
-                              placeholder="Describe tu proyecto o necesidad..."></textarea>
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-12 has-text-centered">
-                <button type="submit" 
-                        class="button is-primary is-large" 
-                        [disabled]="!contactForm.form.valid">
-                  <span class="icon">
-                    <i class="fas fa-paper-plane"></i>
-                  </span>
-                  <span>Enviar Mensaje</span>
-                </button>
-              </div>
-              
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Map Section -->
-<section class="section section-padding">
-  <div class="container">
-    <div class="has-text-centered mb-6">
-      <h2 class="title is-2 has-text-primary">Nuestra Ubicación</h2>
-      <p class="subtitle is-5 has-text-grey-dark">
-        Visítanos en nuestro taller en Cali
-      </p>
-    </div>
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="box">
-          <div class="has-text-centered mb-4">
-            <h3 class="title is-4 has-text-primary">Vidrios Bedoya</h3>
-            <p class="subtitle is-6">Dg. 26k #73A -26, Barrio Marroquín II, Cali, Valle del Cauca</p>
-          </div>
-          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.682336370214!2d-76.48583302516398!3d3.427304996547203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a7146ed6c7cb%3A0x3c6ed266a42d2401!2sDg.%2026k%20%2373a-32%2C%20Marroquin%20II%2C%20Cali%2C%20Valle%20del%20Cauca!5e0!3m2!1ses-419!2sco!4v1758406173930!5m2!1ses-419!2sco" 
-              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-              allowfullscreen="" 
-              loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Ubicación de Vidrios Bedoya">
-            </iframe>
-          </div>
-          <div class="has-text-centered mt-4">
-            <a href="https://maps.app.goo.gl/eLD8gvib6FtK2zm16" 
-               target="_blank" 
-               class="button is-primary">
-              <span class="icon">
-                <i class="fas fa-external-link-alt"></i>
-              </span>
-              <span>Ver en Google Maps</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</div>

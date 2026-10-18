@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CONTACT_INFO, whatsappLink } from '../../site';
 
 @Component({
   selector: 'app-contact',
@@ -7,51 +8,69 @@ import { Component } from '@angular/core';
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
-  formData = {
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    message: ''
-  };
+  readonly info = CONTACT_INFO;
 
-  onSubmit() {
-    if (this.isFormValid()) {
-      // Aquí se podría integrar con un servicio de email o backend
-      console.log('Formulario enviado:', this.formData);
-      
-      // Crear mensaje para WhatsApp con los datos del formulario
-      const whatsappMessage = `Hola, soy ${this.formData.name}. 
-${this.formData.message}
-      
-Datos de contacto:
-- Email: ${this.formData.email}
-- Teléfono: ${this.formData.phone}
-- Servicio de interés: ${this.formData.service}`;
-      
-      const whatsappUrl = `https://wa.me/573117830179?text=${encodeURIComponent(whatsappMessage)}`;
-      window.open(whatsappUrl, '_blank');
-      
-      // Limpiar formulario
-      this.resetForm();
-      
-      alert('¡Mensaje enviado! Te hemos redirigido a WhatsApp para continuar la conversación.');
+  readonly chips = [
+    'Vidrio templado', 'Espejos', 'Mamparas',
+    'Marquetería', 'Reparaciones', 'Instalación', 'Otro'
+  ];
+
+  selected = new Set<string>();
+
+  form = { name: '', phone: '', email: '', message: '' };
+
+  sent = false;
+  error = '';
+  /** Se guarda para ofrecer el enlace de respaldo si el navegador bloquea la ventana. */
+  waUrl = '';
+
+  toggleChip(chip: string): void {
+    if (this.selected.has(chip)) {
+      this.selected.delete(chip);
+    } else {
+      this.selected.add(chip);
     }
   }
 
-  private isFormValid(): boolean {
-    return this.formData.name.trim() !== '' && 
-           this.formData.email.trim() !== '' && 
-           this.formData.message.trim() !== '';
+  /**
+   * No hay base de datos: armamos el mensaje y abrimos WhatsApp.
+   * El mensaje solo llega cuando la persona pulsa enviar allá.
+   */
+  submit(): void {
+    const name = this.form.name.trim();
+    const message = this.form.message.trim();
+    const phone = this.form.phone.trim();
+    const email = this.form.email.trim();
+
+    if (!name || !message || (!phone && !email)) {
+      this.error = 'Escriba su nombre, su mensaje y un teléfono o correo para poder responderle.';
+      return;
+    }
+
+    const services = this.chips.filter(c => this.selected.has(c));
+    const lines = [`Hola, soy ${name}.`];
+    if (services.length) {
+      lines.push(`Servicio: ${services.join(', ')}`);
+    }
+    if (phone) {
+      lines.push(`Teléfono: ${phone}`);
+    }
+    if (email) {
+      lines.push(`Correo: ${email}`);
+    }
+    lines.push('', message);
+
+    this.waUrl = whatsappLink(lines.join('\n'));
+    window.open(this.waUrl, '_blank');
+
+    this.error = '';
+    this.sent = true;
   }
 
-  private resetForm() {
-    this.formData = {
-      name: '',
-      email: '',
-      phone: '',
-      service: '',
-      message: ''
-    };
+  reset(): void {
+    this.sent = false;
+    this.error = '';
+    this.form = { name: '', phone: '', email: '', message: '' };
+    this.selected.clear();
   }
 }

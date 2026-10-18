@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { WHATSAPP_GENERAL } from '../../site';
 
 @Component({
   selector: 'app-header',
@@ -7,9 +8,25 @@ import { Component } from '@angular/core';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-  isMobileMenuOpen = false;
+  readonly whatsapp = WHATSAPP_GENERAL;
 
-  toggleMobileMenu() {
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  readonly nav = [
+    { label: 'Inicio', path: '/', exact: true },
+    { label: 'Productos', path: '/productos', exact: false },
+    { label: 'Servicios', path: '/servicios', exact: false },
+    { label: 'Contacto', path: '/contacto', exact: false }
+  ];
+
+  readonly exactMatch = { exact: true };
+  readonly looseMatch = { exact: false };
+
+  isMenuOpen = false;
+
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu(): void {
+    this.isMenuOpen = false;
   }
 }

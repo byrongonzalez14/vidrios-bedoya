@@ -1,138 +1,177 @@
-/* Vidrios Bedoya - Professional Design with Bulma */
+/* Vidrios Bedoya - estilos globales
+   Paleta y animaciones del rediseño 2026. */
 
-// Import Google Fonts
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-
-// Custom Variables
 :root {
-  --primary-color: #8BAABA;
-  --secondary-color: #3E5767;
-  --text-color: #24373F;
-  --success-color: #25d366;
-  --white: #ffffff;
-  --light: #f8f9fa;
+  --ink: #1b2529;
+  --slate: #3e5767;
+  --body: #4b585e;
+  --muted: #66747a;
+  --mist: #8baaba;
+  --bg: #f5f7f7;
+  --line: #e1e6e8;
+  --line-strong: #dfe5e7;
+  --field: #c5cfd3;
+  --placeholder: #e7ecee;
+  --danger: #a4443a;
+
+  --shell: 1280px;
+  --gutter: 32px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-// Custom Styles
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Montserrat', sans-serif !important;
-  color: var(--text-color) !important;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Instrument Sans', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-// Override Bulma primary colors
-.has-text-primary {
-  color: var(--primary-color) !important;
+* {
+  box-sizing: border-box;
 }
 
-.has-background-primary {
-  background-color: var(--primary-color) !important;
+a {
+  color: var(--slate);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ink);
+  }
 }
 
-.button.is-primary {
-  background-color: var(--primary-color) !important;
-  border-color: var(--primary-color) !important;
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
 }
 
-.button.is-primary:hover {
-  background-color: var(--secondary-color) !important;
-  border-color: var(--secondary-color) !important;
+img {
+  display: block;
 }
 
-// Custom buttons
-.btn-whatsapp {
-  background-color: var(--success-color) !important;
-  border-color: var(--success-color) !important;
-  color: white !important;
+a,
+button {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-.btn-whatsapp:hover {
-  background-color: #1da851 !important;
-  border-color: #1da851 !important;
-  color: white !important;
+/* ---- Layout compartido ---- */
+
+.shell {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  width: 100%;
 }
 
-// Hero section
-.hero-gradient {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+.eyebrow {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
 }
 
-// Custom hero body padding
-.hero-body {
-  padding-top: 50px !important;
-  padding-bottom: 50px !important;
+/* ---- Animaciones ----
+   Mismo comportamiento que el rediseño: entrada al hacer scroll,
+   zoom suave en imágenes, marquesina y fundido al cambiar de página. */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
 }
 
-// Card shadows
-.card {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
 }
 
-.card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
+[data-zoom] {
+  overflow: hidden;
+
+  img {
+    transition: transform 1.2s var(--ease);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
 }
 
-// Custom spacing
-.section-padding {
-  padding: 4rem 0;
+[data-zoom-host]:hover [data-zoom] img {
+  transform: scale(1.05);
 }
 
-// Image placeholders
-.image-placeholder {
-  background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
-              linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
-              linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
-              linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #999;
-  font-size: 3rem;
-  min-height: 200px;
-  border-radius: 8px;
+[data-kb] img {
+  animation: kb 2.4s var(--ease) both;
 }
 
-// Service icons
-.service-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+[data-page] {
+  animation: pageIn 0.7s var(--ease) both;
 }
 
-// Logo styles
-.navbar-brand .navbar-item img,
-.logo-img {
-  max-height: 40px !important;
-  height: 40px !important;
-  width: auto !important;
-  display: inline-block !important;
-  vertical-align: middle !important;
+[data-marquee] {
+  animation: marquee 45s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
 }
 
-// Footer logo specific styling
-.footer .logo-img {
-  margin-bottom: 24px !important;
-  max-height: 50px !important;
-  height: auto !important;
+@keyframes kb {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
 }
 
-// Footer
-.footer {
-  background-color: var(--secondary-color) !important;
-  color: white;
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.footer h3, 
-.footer h4 {
-  color: white !important;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.footer a {
-  color: #b8d4e3 !important;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  [data-kb] img,
+  [data-page],
+  [data-marquee] {
+    animation: none;
+  }
 }
 
-.footer a:hover {
-  color: white !important;
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+/* Los componentes de Angular son inline por defecto y eso agrega
+   espacio fantasma entre secciones. */
+app-header,
+app-footer,
+app-cta,
+app-home,
+app-products,
+app-services,
+app-contact {
+  display: block;
 }

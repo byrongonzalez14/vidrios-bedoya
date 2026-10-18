@@ -6,15 +6,15 @@ import { ServicesComponent } from './components/services/services.component';
 import { ContactComponent } from './components/contact/contact.component';
 
 const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'productos', component: ProductsComponent },
-  { path: 'servicios', component: ServicesComponent },
-  { path: 'contacto', component: ContactComponent },
+  { path: '', component: HomeComponent, title: 'Vidrios Bedoya - Especialistas en Vidrio y Cristal' },
+  { path: 'productos', component: ProductsComponent, title: 'Productos - Vidrios Bedoya' },
+  { path: 'servicios', component: ServicesComponent, title: 'Servicios - Vidrios Bedoya' },
+  { path: 'contacto', component: ContactComponent, title: 'Contacto - Vidrios Bedoya' },
   { path: '**', redirectTo: '' }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'top' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

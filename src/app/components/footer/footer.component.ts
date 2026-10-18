@@ -7,5 +7,12 @@ import { Component } from '@angular/core';
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
-  currentYear = new Date().getFullYear();
+  readonly year = new Date().getFullYear();
+
+  readonly nav = [
+    { label: 'Inicio', path: '/' },
+    { label: 'Productos', path: '/productos' },
+    { label: 'Servicios', path: '/servicios' },
+    { label: 'Contacto', path: '/contacto' }
+  ];
 }

@@ -1,58 +1,33 @@
-<nav class="navbar is-white" role="navigation" aria-label="main navigation">
-  <div class="container">
-    <div class="navbar-brand">
-      <a class="navbar-item" routerLink="/">
-        <img src="assets/logo.svg" alt="Vidrios Bedoya" class="logo-img" 
-             onerror="this.src='logo.svg'; this.onerror=function(){this.style.display='none'; this.nextElementSibling.style.display='block'};">
-        <span class="title is-4 has-text-primary has-text-weight-bold" style="display: none;">VIDRIOS BEDOYA</span>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Vidrios Bedoya, ir al inicio">
+      <img src="assets/logo-color.svg" alt="Vidrios Bedoya">
+    </a>
+
+    <button
+      class="burger"
+      type="button"
+      [class.is-open]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="site-nav"
+      aria-label="Abrir menú"
+      (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="panel" id="site-nav" [class.is-open]="isMenuOpen">
+      <nav class="nav">
+        <a
+          *ngFor="let item of nav"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="item.exact ? exactMatch : looseMatch"
+          (click)="closeMenu()">{{ item.label }}</a>
+      </nav>
+
+      <a class="cta" [href]="whatsapp" target="_blank" rel="noopener" (click)="closeMenu()">
+        <span class="dot"></span>Cotizar por WhatsApp
       </a>
-
-      <a role="button" class="navbar-burger" [class.is-active]="isMobileMenuOpen" 
-         (click)="toggleMobileMenu()" aria-label="menu" aria-expanded="false">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </a>
-    </div>
-
-    <div class="navbar-menu" [class.is-active]="isMobileMenuOpen">
-      <div class="navbar-end">
-        <a class="navbar-item has-text-weight-medium" 
-           routerLink="/" 
-           routerLinkActive="has-text-primary" 
-           [routerLinkActiveOptions]="{exact: true}">
-          Inicio
-        </a>
-        
-        <a class="navbar-item has-text-weight-medium" 
-           routerLink="/productos" 
-           routerLinkActive="has-text-primary">
-          Productos
-        </a>
-        
-        <a class="navbar-item has-text-weight-medium" 
-           routerLink="/servicios" 
-           routerLinkActive="has-text-primary">
-          Servicios
-        </a>
-        
-        <a class="navbar-item has-text-weight-medium" 
-           routerLink="/contacto" 
-           routerLinkActive="has-text-primary">
-          Contacto
-        </a>
-
-        <div class="navbar-item">
-          <a class="button is-success btn-whatsapp" 
-             href="https://wa.me/573117830179?text=Hola,%20me%20interesa%20obtener%20información%20sobre%20Vidrios%20Bedoya" 
-             target="_blank">
-            <span class="icon">
-              <i class="fas fa-phone"></i>
-            </span>
-            <span>WhatsApp</span>
-          </a>
-        </div>
-      </div>
     </div>
   </div>
-</nav>
+</header>

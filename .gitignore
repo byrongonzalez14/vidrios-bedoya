@@ -1,5 +1,8 @@
 # Compiled output
 /dist
+
+# Angular cache
+/.angular/cache
 /tmp
 /out-tsc
 
@@ -29,3 +32,6 @@ yarn-error.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Claude Code
+.claude/

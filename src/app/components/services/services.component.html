@@ -1,245 +1,44 @@
-<!-- Services Hero -->
-<section class="hero hero-gradient">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-vcentered">
-        <div class="column is-6">
-          <h1 class="title is-1 has-text-white">Nuestros Servicios</h1>
-          <p class="subtitle is-4 has-text-white-bis mb-5">
-            Servicios especializados en vidrio y cristal con más de 20 años de experiencia
-          </p>
-          <a routerLink="/contacto" class="button is-white is-large">
-            <span class="icon">
-              <i class="fas fa-tools"></i>
-            </span>
-            <span>Solicitar Servicio</span>
-          </a>
-        </div>
-        <div class="column is-6">
-          <div class="image-placeholder">
-            <img src="assets/services/nuestros-servicios.png" alt="Servicios Vidrios Bedoya">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<div data-page>
 
-<!-- Main Services -->
-<section class="section section-padding">
-  <div class="container">
-    <div class="has-text-centered mb-6">
-      <h2 class="title is-2 has-text-primary">Servicios Profesionales</h2>
-      <p class="subtitle is-5 has-text-grey-dark">
-        Experiencia y calidad garantizada en cada proyecto
-      </p>
+  <section class="shell page-head">
+    <div class="head-copy">
+      <span class="eyebrow">Servicios</span>
+      <h1>Acompañamiento de principio a fin.</h1>
     </div>
-    
-    <!-- Instalación -->
-    <div class="columns is-vcentered mb-6">
-      <div class="column is-6">
-        <div class="content">
-          <h3 class="title is-3 has-text-primary">
-            <span class="icon is-large has-text-primary mr-3">
-              <i class="fas fa-tools fa-2x"></i>
-            </span>
-            Instalación Profesional
-          </h3>
-          <p class="is-size-5 mb-4">Contamos con un equipo técnico especializado para la instalación de todo tipo de vidrios y espejos. Garantizamos un trabajo limpio, seguro y de alta calidad.</p>
-          <div class="content">
-            <ul>
-              <li>Instalación de ventanas y puertas de vidrio</li>
-              <li>Montaje de mamparas para baño</li>
-              <li>Colocación de espejos decorativos</li>
-              <li>Instalación de fachadas de vidrio</li>
-              <li>Sistemas de vidrio estructural</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="column is-6">
-        <div class="image-placeholder">
-          <img src="assets/services/instalacion-profesional.png" alt="Instalación Profesional">
-        </div>
-      </div>
-    </div>
+    <p>
+      Asesoría, medición, fabricación, instalación y mantenimiento
+      con un mismo equipo técnico.
+    </p>
+  </section>
 
-    <!-- Reparación -->
-    <div class="columns is-vcentered mb-6">
-      <div class="column is-6">
-        <div class="image-placeholder">
-          <img src="assets/services/reparacion-mantenimiento.png" alt="Reparación y Mantenimiento">
-        </div>
-      </div>
-      <div class="column is-6">
-        <div class="content">
-          <h3 class="title is-3 has-text-primary">
-            <span class="icon is-large has-text-primary mr-3">
-              <i class="fas fa-wrench fa-2x"></i>
-            </span>
-            Reparación y Mantenimiento
-          </h3>
-          <p class="is-size-5 mb-4">Servicio técnico especializado en reparación de vidrios rotos, cambio de herrajes y mantenimiento preventivo para alargar la vida útil de sus instalaciones.</p>
-          <div class="content">
-            <ul>
-              <li>Reparación de vidrios rotos o fisurados</li>
-              <li>Cambio de herrajes y accesorios</li>
-              <li>Mantenimiento de mamparas</li>
-              <li>Sellado e impermeabilización</li>
-              <li>Servicio de emergencia 24/7</li>
-            </ul>
-          </div>
+  <section class="shell list">
+    <div class="service" *ngFor="let s of services">
+      <img [src]="s.img" [alt]="s.title">
+      <div class="service-copy">
+        <span class="service-n">{{ s.n }}</span>
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.desc }}</p>
+        <div class="service-items">
+          <span *ngFor="let item of s.items">{{ item }}</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Diseño Personalizado -->
-    <div class="columns is-vcentered mb-6">
-      <div class="column is-6">
-        <div class="content">
-          <h3 class="title is-3 has-text-primary">
-            <span class="icon is-large has-text-primary mr-3">
-              <i class="fas fa-ruler-combined fa-2x"></i>
-            </span>
-            Diseño y Medidas Personalizadas
-          </h3>
-          <p class="is-size-5 mb-4">Creamos soluciones a medida según las necesidades específicas de cada cliente. Desde el diseño hasta la fabricación e instalación.</p>
-          <div class="content">
-            <ul>
-              <li>Asesoría en diseño arquitectónico</li>
-              <li>Medición y cálculo de materiales</li>
-              <li>Fabricación a medida</li>
-              <li>Proyectos residenciales y comerciales</li>
-              <li>Cotización gratuita</li>
-            </ul>
-          </div>
-        </div>
+  <section class="process">
+    <div class="shell process-inner">
+      <div class="block-title">
+        <span class="eyebrow">Proceso</span>
+        <h2>Cuatro pasos, sin sorpresas.</h2>
       </div>
-      <div class="column is-6">
-        <div class="image-placeholder">
-          <img src="assets/services/diseno-medidas-personalizadas.png" alt="Diseño Personalizado">
+      <div class="steps">
+        <div class="step" *ngFor="let step of steps" data-reveal>
+          <span class="step-n">{{ step.n }}</span>
+          <span class="step-title">{{ step.title }}</span>
+          <span class="step-desc">{{ step.desc }}</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Marquetería -->
-    <div class="columns is-vcentered mb-6">
-      <div class="column is-6">
-        <div class="image-placeholder">
-          <img src="assets/services/marqueteria.jpg" alt="Marquetería y Enmarcado">
-        </div>
-      </div>
-      <div class="column is-6">
-        <div class="content">
-          <h3 class="title is-3 has-text-primary">
-            <span class="icon is-large has-text-primary mr-3">
-              <i class="fas fa-palette fa-2x"></i>
-            </span>
-            Marquetería y Enmarcado
-          </h3>
-          <p class="is-size-5 mb-4">Servicio especializado en la creación de marcos y molduras para cuadros, fotografías y espejos. Trabajamos con maderas de alta calidad y acabados personalizados.</p>
-          <div class="content">
-            <ul>
-              <li>Marcos para cuadros y fotografías</li>
-              <li>Molduras decorativas para espejos</li>
-              <li>Restauración de marcos antiguos</li>
-              <li>Acabados en diferentes colores y texturas</li>
-              <li>Asesoría en decoración</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- Process Section -->
-<section class="section section-padding has-background-light">
-  <div class="container">
-    <div class="has-text-centered mb-6">
-      <h2 class="title is-2 has-text-primary">Nuestro Proceso de Trabajo</h2>
-      <p class="subtitle is-5 has-text-grey-dark">
-        Un proceso estructurado que garantiza resultados excepcionales
-      </p>
-    </div>
-    <div class="columns is-multiline">
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="has-text-centered">
-          <div class="icon is-large has-text-primary mb-4">
-            <span class="fa-stack fa-2x">
-              <i class="fas fa-circle fa-stack-2x"></i>
-              <i class="fas fa-comments fa-stack-1x fa-inverse"></i>
-            </span>
-          </div>
-          <h3 class="title is-4">1. Consulta Inicial</h3>
-          <p>Evaluamos sus necesidades y proporcionamos asesoría especializada</p>
-        </div>
-      </div>
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="has-text-centered">
-          <div class="icon is-large has-text-primary mb-4">
-            <span class="fa-stack fa-2x">
-              <i class="fas fa-circle fa-stack-2x"></i>
-              <i class="fas fa-ruler fa-stack-1x fa-inverse"></i>
-            </span>
-          </div>
-          <h3 class="title is-4">2. Medición y Diseño</h3>
-          <p>Tomamos medidas precisas y creamos el diseño personalizado</p>
-        </div>
-      </div>
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="has-text-centered">
-          <div class="icon is-large has-text-primary mb-4">
-            <span class="fa-stack fa-2x">
-              <i class="fas fa-circle fa-stack-2x"></i>
-              <i class="fas fa-cogs fa-stack-1x fa-inverse"></i>
-            </span>
-          </div>
-          <h3 class="title is-4">3. Fabricación</h3>
-          <p>Fabricamos los productos con materiales de la más alta calidad</p>
-        </div>
-      </div>
-      <div class="column is-6-tablet is-3-desktop">
-        <div class="has-text-centered">
-          <div class="icon is-large has-text-primary mb-4">
-            <span class="fa-stack fa-2x">
-              <i class="fas fa-circle fa-stack-2x"></i>
-              <i class="fas fa-check fa-stack-1x fa-inverse"></i>
-            </span>
-          </div>
-          <h3 class="title is-4">4. Instalación</h3>
-          <p>Instalamos profesionalmente garantizando la máxima calidad</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact CTA -->
-<section class="section section-padding hero-gradient">
-  <div class="container">
-    <div class="has-text-centered">
-      <h2 class="title is-2 has-text-white">¿Necesitas alguno de nuestros servicios?</h2>
-      <p class="subtitle is-4 has-text-white-bis mb-5">
-        Contáctanos para una consulta gratuita y cotización personalizada
-      </p>
-      <div class="buttons is-centered">
-        <a routerLink="/contacto" class="button is-white is-large">
-          <span class="icon">
-            <i class="fas fa-envelope"></i>
-          </span>
-          <span>Solicitar Servicio</span>
-        </a>
-        <a href="https://wa.me/573117830179?text=Hola,%20necesito%20información%20sobre%20sus%20servicios" 
-           target="_blank" 
-           class="button is-success is-large btn-whatsapp">
-          <span class="icon">
-            <i class="fab fa-whatsapp"></i>
-          </span>
-          <span>Contactar por WhatsApp</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+</div>

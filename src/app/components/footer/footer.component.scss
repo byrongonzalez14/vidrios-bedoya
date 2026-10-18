@@ -1,0 +1,102 @@
+.site-footer {
+  background: #fff;
+  color: var(--body);
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  padding-top: 72px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  span {
+    max-width: 280px;
+  }
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+  align-self: flex-start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  a {
+    color: var(--body);
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+/* En el diseño original estos eran <button>, que no heredan el
+   interlineado de 1.7. Los dejamos igual de compactos. */
+.nav-link {
+  line-height: normal;
+}
+
+/* El teléfono y el correo son enlaces, pero se leen como texto corrido. */
+.lines a {
+  color: inherit;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 6px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  img {
+    height: 24px;
+    width: auto;
+  }
+
+  .name {
+    font-weight: 500;
+  }
+}
